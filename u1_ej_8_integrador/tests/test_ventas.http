@@ -1,0 +1,78 @@
+### ==========================================
+### PRUEBAS DEL MÓDULO DE VENTAS (INTEGRACIÓN)
+### ==========================================
+@baseUrl = http://127.0.0.1:8000
+
+### 1. ESTADO INICIAL: Verificamos stock y puntos
+# Antes de vender, miro cuánto stock tiene el producto 1 
+# y cuántos puntos tiene el cliente 1 para comparar después.
+GET {{baseUrl}}/productos/1
+###
+GET {{baseUrl}}/clientes/1
+
+
+### 2. CREAR VENTA (El "Camino Feliz")
+# Acá es donde se cruzan los cables: el service de venta va a buscar 
+# al cliente, valida los productos y descuenta el stock.
+POST {{baseUrl}}/ventas/
+Content-Type: application/json
+
+{
+  "cliente_id": 1,
+  "items": [
+    {
+      "producto_id": 1,
+      "cantidad": 2
+    }
+  ]
+}
+
+
+### 3. VERIFICACIÓN: ¿Funcionó la lógica de negocio?
+# Si la venta anterior salió bien (201), ahora el producto 1 
+# tiene que tener 2 unidades menos en stock.
+GET {{baseUrl}}/productos/1
+
+###
+# Y el cliente 1 tiene que haber sumado puntos (10% de la compra).
+# Si pasó los 100 puntos, "es_vip" tiene que haber cambiado a true automáticamente.
+GET {{baseUrl}}/clientes/1
+
+
+### 4. PRUEBA DE ERROR: Venta sin stock suficiente
+# Intento comprar una cantidad animal (ej: 500 unidades).
+# El sistema me tiene que rebotar con un 400 Bad Request y un mensaje claro.
+POST {{baseUrl}}/ventas/
+Content-Type: application/json
+
+{
+  "cliente_id": 1,
+  "items": [
+    {
+      "producto_id": 1,
+      "cantidad": 500
+    }
+  ]
+}
+
+
+### 5. PRUEBA DE ERROR: Cliente inexistente
+# Intento venderle a alguien que no está en la base de datos.
+# El sistema tiene que tirar un 404 porque el service no lo encuentra.
+POST {{baseUrl}}/ventas/
+Content-Type: application/json
+
+{
+  "cliente_id": 999,
+  "items": [
+    {
+      "producto_id": 1,
+      "cantidad": 1
+    }
+  ]
+}
+
+
+### 6. LISTADO DE VENTAS
+# Para ver el historial completo y verificar que el "total" se calculó bien.
+GET {{baseUrl}}/ventas/

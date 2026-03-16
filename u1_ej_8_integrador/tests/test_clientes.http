@@ -1,0 +1,27 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. Crear Cliente VIP (Puntos > 100)
+POST {{baseUrl}}/clientes/
+Content-Type: application/json
+
+{
+  "nombre": "Facundo VIP",
+  "email": "facuvip@ejemplo.com",
+  "puntos": 150
+}
+
+### 2. Crear Cliente Normal
+POST {{baseUrl}}/clientes/
+Content-Type: application/json
+
+{
+  "nombre": "Juan Perez",
+  "email": "juan@ejemplo.com",
+  "puntos": 50
+}
+
+### 3. Listar con filtro de puntos (Debería traer solo al VIP)
+GET {{baseUrl}}/clientes/?puntos_min=100
+
+### 4. Buscar por ID inexistente (Debería dar 404)
+GET {{baseUrl}}/clientes/99

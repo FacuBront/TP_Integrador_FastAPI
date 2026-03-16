@@ -90,8 +90,8 @@ Content-Type: application/json
 
 {
   "nombre": "Escritorio Roto",
-  "categoria": "MUEBLES",
-  "precio": -50.00,
+  "categoria": "MUE-54",
+  "precio": 50.00,
   "stock": 5,
   "stock_minimo": 5,
   "activo": true

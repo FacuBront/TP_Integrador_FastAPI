@@ -1,0 +1,13 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. CARGAR DATOS (SEED)
+# Ejecutá esto primero para evitar los 404 al buscar el ID 1
+POST {{baseUrl}}/dev/seed
+
+### 2. VERIFICAR PRODUCTO 1
+# Si el seed funcionó, esto ahora te devuelve la Silla Ergonómica (200 OK)
+GET {{baseUrl}}/productos/1
+
+### 3. VERIFICAR CLIENTE 1
+# Debería mostrar a Facundo y ya marcarlo como VIP (True)
+GET {{baseUrl}}/clientes/1
